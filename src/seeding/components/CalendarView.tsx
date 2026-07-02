@@ -48,6 +48,7 @@ export function CalendarView({
       <div className="flex justify-between items-center p-4 bg-gray-50 border-b">
         <button
           onClick={() => changeMonth(-1)}
+          aria-label="前の月"
           className="p-2 rounded-full hover:bg-gray-200 text-gray-600"
         >
           <IconArrowLeft />
@@ -57,6 +58,7 @@ export function CalendarView({
         </h2>
         <button
           onClick={() => changeMonth(1)}
+          aria-label="次の月"
           className="p-2 rounded-full hover:bg-gray-200 text-gray-600"
         >
           <IconArrowRight />
