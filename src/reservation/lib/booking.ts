@@ -1,4 +1,4 @@
-import type { BookingStatus } from "./types";
+import type { BookingStatus } from "../types";
 
 export const isBookingAllowed = (targetDate: Date): BookingStatus => {
   const now = new Date();

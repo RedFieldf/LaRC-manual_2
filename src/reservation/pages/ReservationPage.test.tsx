@@ -1,10 +1,10 @@
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { App } from "./App";
+import { ReservationPage } from "./ReservationPage";
 import {
   createFirebaseMock,
   type FirebaseMockOptions,
-} from "../test/firebaseMock";
+} from "@/test/firebaseMock";
 
 const setupFirebase = (options: FirebaseMockOptions = {}) => {
   window.firebaseModules = createFirebaseMock(options);
@@ -26,7 +26,7 @@ const selectedTodayStr = new Date(
   .split("T")[0];
 
 const renderCalendar = async () => {
-  render(<App />);
+  render(<ReservationPage />);
   await screen.findByText(monthHeading);
 };
 
@@ -45,7 +45,7 @@ describe("予約アプリの画面遷移", () => {
   });
 
   it("起動するとローディングを経てカレンダー画面が表示される", async () => {
-    render(<App />);
+    render(<ReservationPage />);
     expect(screen.getByText("システム起動中...")).toBeInTheDocument();
 
     expect(await screen.findByText(monthHeading)).toBeInTheDocument();
@@ -122,7 +122,7 @@ describe("予約アプリの画面遷移", () => {
     vi.useFakeTimers();
     window.firebaseModules = undefined;
 
-    render(<App />);
+    render(<ReservationPage />);
     // 100ms間隔のリトライが50回を超えるとエラー確定
     await act(async () => {
       vi.advanceTimersByTime(5300);
@@ -134,7 +134,7 @@ describe("予約アプリの画面遷移", () => {
   it("認証に失敗すると接続許可の案内画面に遷移する", async () => {
     setupFirebase({ authError: true });
 
-    render(<App />);
+    render(<ReservationPage />);
 
     expect(
       await screen.findByText(/接続許可が必要です/),
@@ -144,7 +144,7 @@ describe("予約アプリの画面遷移", () => {
   it("データベースに接続できない場合はデータベース未作成画面に遷移する", async () => {
     setupFirebase({ snapshotError: true });
 
-    render(<App />);
+    render(<ReservationPage />);
 
     expect(
       await screen.findByText(/データベース未作成/),

@@ -1,12 +1,14 @@
+import type { IconProps } from "@/shared/components/atoms/icons";
+
 export {
   IconArrowLeft,
   IconArrowRight,
   IconBack,
   IconCalendar,
   IconTrash,
-} from "../shared/icons";
+} from "@/shared/components/atoms/icons";
 
-export const IconUser = (_props: any) => (
+export const IconUser = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="16"
@@ -23,7 +25,7 @@ export const IconUser = (_props: any) => (
   </svg>
 );
 
-export const IconLaser = (_props: any) => (
+export const IconLaser = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="14"
@@ -39,7 +41,7 @@ export const IconLaser = (_props: any) => (
   </svg>
 );
 
-export const IconNote = (_props: any) => (
+export const IconNote = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="14"
@@ -59,7 +61,7 @@ export const IconNote = (_props: any) => (
   </svg>
 );
 
-export const IconLock = (_props: any) => (
+export const IconLock = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="16"
@@ -76,7 +78,7 @@ export const IconLock = (_props: any) => (
   </svg>
 );
 
-export const IconInfo = (_props: any) => (
+export const IconInfo = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="16"
@@ -94,7 +96,7 @@ export const IconInfo = (_props: any) => (
   </svg>
 );
 
-export const IconWifiOff = (_props: any) => (
+export const IconWifiOff = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="16"

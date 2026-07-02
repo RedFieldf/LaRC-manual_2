@@ -1,3 +1,5 @@
+export type ViewMode = "calendar" | "list";
+
 export interface SeedingRecord {
   id: string;
   date: string;

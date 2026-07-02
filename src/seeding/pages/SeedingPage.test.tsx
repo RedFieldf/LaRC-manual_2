@@ -1,10 +1,10 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
-import { App } from "./App";
+import { SeedingPage } from "./SeedingPage";
 import {
   createFirebaseMock,
   type FirebaseMockOptions,
-} from "../test/firebaseMock";
+} from "@/test/firebaseMock";
 
 const setupFirebase = (options: FirebaseMockOptions = {}) => {
   window.firebaseModules = createFirebaseMock(options);
@@ -19,14 +19,14 @@ const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
 const dateDisplay = `${today.getMonth() + 1}/${today.getDate()} (${dayNames[today.getDay()]})`;
 
 const goToList = async (dayButtonName: string | RegExp) => {
-  render(<App />);
+  render(<SeedingPage />);
   fireEvent.click(screen.getByRole("button", { name: dayButtonName }));
   await screen.findByText("心筋細胞 (密度別合計)");
 };
 
 // 「今日が1日」の場合のみ前月に移動してから1日を選ぶことで、常に過去日を選択する
 const goToPastDateList = async () => {
-  render(<App />);
+  render(<SeedingPage />);
   if (today.getDate() === 1) {
     fireEvent.click(screen.getByRole("button", { name: "前の月" }));
   }
@@ -40,7 +40,7 @@ describe("播種アプリの画面遷移", () => {
   });
 
   it("起動するとカレンダー画面が表示される", () => {
-    render(<App />);
+    render(<SeedingPage />);
 
     expect(screen.getByText("播種量予約システム")).toBeInTheDocument();
     expect(screen.getByText(monthHeading)).toBeInTheDocument();
