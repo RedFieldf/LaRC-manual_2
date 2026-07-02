@@ -7,6 +7,11 @@ import { resolve } from "path";
 export default defineConfig({
   base: "/LaRC-manual_2/",
   plugins: [react()],
+  resolve: {
+    alias: {
+      "@": resolve(__dirname, "src"),
+    },
+  },
   build: {
     rollupOptions: {
       input: {

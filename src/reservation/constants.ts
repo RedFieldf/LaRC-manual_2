@@ -1,4 +1,4 @@
-import type { TimeSlot } from "./types";
+import type { Resource, TimeSlot } from "./types";
 
 // 管理者パスワード
 export const ADMIN_HASH =
@@ -16,7 +16,7 @@ const generateTimeSlots = (): TimeSlot[] => {
 };
 export const TIME_SLOTS = generateTimeSlots();
 
-export const RESOURCES = [
+export const RESOURCES: Resource[] = [
   { id: "laser-plus", name: "レーザー有 MEA", color: "teal" },
   { id: "laser-minus", name: "レーザー無 MEA", color: "indigo" },
 ];

@@ -20,3 +20,18 @@ export interface BookingStatus {
   allowed: boolean;
   reason?: string;
 }
+
+export interface Resource {
+  id: string;
+  name: string;
+  color: string;
+}
+
+export type ViewMode = "calendar" | "slots";
+
+export type AppStatus =
+  | "initializing"
+  | "authenticating"
+  | "loading_data"
+  | "ready"
+  | "error";

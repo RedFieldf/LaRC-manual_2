@@ -1,12 +1,14 @@
+import type { IconProps } from "@/shared/components/atoms/icons";
+
 export {
   IconArrowLeft,
   IconArrowRight,
   IconBack,
   IconCalendar,
   IconTrash,
-} from "../shared/icons";
+} from "@/shared/components/atoms/icons";
 
-export const IconPlus = (_props: any) => (
+export const IconPlus = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"

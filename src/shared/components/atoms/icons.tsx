@@ -1,4 +1,7 @@
-export const IconArrowLeft = (_props: any) => (
+// クラス名は受け取るが SVG には適用しない（従来挙動を維持するための受け皿）
+export type IconProps = { className?: string };
+
+export const IconArrowLeft = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="20"
@@ -15,7 +18,7 @@ export const IconArrowLeft = (_props: any) => (
   </svg>
 );
 
-export const IconArrowRight = (_props: any) => (
+export const IconArrowRight = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="20"
@@ -32,7 +35,7 @@ export const IconArrowRight = (_props: any) => (
   </svg>
 );
 
-export const IconBack = (_props: any) => (
+export const IconBack = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="20"
@@ -48,7 +51,7 @@ export const IconBack = (_props: any) => (
   </svg>
 );
 
-export const IconCalendar = (_props: any) => (
+export const IconCalendar = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="20"
@@ -67,7 +70,7 @@ export const IconCalendar = (_props: any) => (
   </svg>
 );
 
-export const IconTrash = (_props: any) => (
+export const IconTrash = (_props: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="16"
